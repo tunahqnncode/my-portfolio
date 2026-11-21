@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tunahan Balcı — Front-End geliştirici.">
-    <title>Tunahan Balcı — Front-End Geliştirici</title>
+    <meta name="description" content="Tunahan Balcı — Projeler.">
+    <title>Projeler — Tunahan Balcı</title>
 
     <!-- Tema, sayfa çizilmeden önce uygulanır (beyaz parlama olmasın diye) -->
     <script>
@@ -22,24 +22,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="assets/css/style.css">
-    <script src="assets/js/script.js" defer></script>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/script.js" defer></script>
 </head>
 <body>
 
     <header class="header">
         <div class="container header-inner">
 
-            <a href="index.html" class="logo" aria-label="Anasayfa">
-                <img src="assets/image/tbalci.dev.svg" alt="tbalci.dev">
+            <a href="../index.html" class="logo" aria-label="Anasayfa">
+                <img src="../assets/image/tbalci.dev.svg" alt="tbalci.dev">
             </a>
 
             <nav class="nav" id="nav" aria-label="Ana menü">
                 <ul class="nav-list">
-                    <li><a href="index.html" class="nav-link">Anasayfa</a></li>
-                    <li><a href="career/index.html" class="nav-link">Kariyer</a></li>
-                    <li><a href="project/index.html" class="nav-link">Projeler</a></li>
-                    <li><a href="contact/index.html" class="nav-link">İletişim</a></li>
+                    <li><a href="../index.html" class="nav-link">Anasayfa</a></li>
+                    <li><a href="../career/index.html" class="nav-link">Kariyer</a></li>
+                    <li><a href="../project/index.html" class="nav-link">Projeler</a></li>
+                    <li><a href="../contact/index.html" class="nav-link">İletişim</a></li>
                 </ul>
             </nav>
 
@@ -65,121 +65,29 @@
 
     <main class="main">
 
-        <section class="intro">
-            <div class="container intro-grid">
-
-                <div class="intro-main">
-                    <p class="kicker">Merhaba, ben Tunahan</p>
-
-                    <h1 class="intro-title">
-                        Hayallerimi kodlarla <span class="accent">gerçeğe</span> dönüştürüyorum.
-                    </h1>
-
-                    <p class="intro-text">
-                        Front-End geliştirme alanında kendimi geliştiriyor,
-                        yeni teknolojiler öğreniyor ve projeler üretiyorum.
-                    </p>
-
-                    <div class="intro-actions">
-                        <a href="project/index.html" class="btn btn-solid">Projelerim</a>
-                        <a href="contact/index.html" class="btn btn-line">İletişime geç</a>
-                    </div>
-                </div>
-
-                <aside class="id-card" aria-label="Kısaca">
-                    <p class="id-card-title">Kısaca</p>
-
-                    <dl class="id-list">
-                        <div>
-                            <dt>Rol</dt>
-                            <dd>Front-End geliştirici</dd>
-                        </div>
-                        <div>
-                            <dt>Eğitim</dt>
-                            <dd>Acunmedya Akademi</dd>
-                        </div>
-                        <div>
-                            <dt>Konum</dt>
-                            <dd>İstanbul</dd>
-                        </div>
-                        <div>
-                            <dt>Durum</dt>
-                            <dd><span class="status-dot" aria-hidden="true"></span>Öğreniyor, üretiyor</dd>
-                        </div>
-                    </dl>
-
-                    <a href="mailto:tunahqncode@gmail.com" class="id-card-mail">tunahqncode@gmail.com</a>
-                </aside>
-
+        <section class="page-head">
+            <div class="container">
+                <p class="kicker">Projelerim</p>
+                <h1 class="page-title">Ürettiklerim ve geliştirdiklerim.</h1>
+                <p class="page-text">
+                    Öğrenme sürecimde geliştirdiğim projeleri, kullandığım
+                    teknolojileri ve çalışmalarımı burada paylaşıyorum.
+                </p>
             </div>
         </section>
 
-        <section class="section">
+        <section class="section section-tight">
             <div class="container">
 
-                <div class="section-head">
-                    <div>
-                        <h2 class="section-title">Projeler</h2>
-                        <p class="section-text">Öğrenirken geliştirdiğim, en çok emek verdiğim işler.</p>
-                    </div>
-                    <a href="project/index.html" class="more-link">Tümünü gör</a>
+                <div class="filter" role="group" aria-label="Projeleri filtrele">
+                    <button class="filter-item" data-filter="all">Tümü</button>
+                    <button class="filter-item" data-filter="html-css">HTML &amp; CSS</button>
+                    <button class="filter-item" data-filter="javascript">JavaScript</button>
                 </div>
 
-                <!-- Kartlar assets/js/script.js içindeki "projects" dizisinden oluşturulur -->
-                <div class="project-grid" data-projects="featured"></div>
+                <!-- Kartlar ../assets/js/script.js içindeki "projects" dizisinden oluşturulur -->
+                <div class="project-grid" data-projects="all"></div>
 
-            </div>
-        </section>
-
-        <section class="section section-tint">
-            <div class="container split">
-
-                <div>
-                    <h2 class="section-title">Ben kimim?</h2>
-                    <div class="prose">
-                        <p>
-                            Teknolojiye ve bilgisayarlara duyduğum ilgiyle yazılım
-                            geliştirme alanına yöneldim. Şu anda Front-End geliştirme
-                            üzerine eğitim alıyor ve kendimi bu alanda geliştiriyorum.
-                        </p>
-                        <p>
-                            Yeni teknolojiler öğrenmeyi, öğrendiklerimi projelere
-                            dönüştürmeyi ve sürekli gelişmeyi seviyorum. Hedefim,
-                            kullanıcı deneyimini ön planda tutan, modern ve kullanışlı
-                            web arayüzleri geliştirmek.
-                        </p>
-                    </div>
-                </div>
-
-                <div>
-                    <h2 class="section-title">Teknolojiler</h2>
-
-                    <p class="tech-label">Kullandıklarım</p>
-                    <ul class="tech-list">
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>JavaScript</li>
-                    </ul>
-
-                    <p class="tech-label">Sırada</p>
-                    <ul class="tech-list tech-list-next">
-                        <li>React</li>
-                        <li>TypeScript</li>
-                        <li>Next.js</li>
-                    </ul>
-
-                    <a href="career/index.html" class="more-link">Kariyer yolculuğum</a>
-                </div>
-
-            </div>
-        </section>
-
-        <section class="section">
-            <div class="container">
-                <div class="band">
-                    <h2 class="band-title">Bir fikrin ya da sorun mu var?</h2>
-                    <a href="mailto:tunahqncode@gmail.com" class="band-mail">tunahqncode@gmail.com</a>
-                </div>
             </div>
         </section>
 
@@ -189,7 +97,7 @@
         <div class="container footer-inner">
 
             <div class="footer-brand">
-                <img src="assets/image/tbalci.dev.svg" alt="tbalci.dev">
+                <img src="../assets/image/tbalci.dev.svg" alt="tbalci.dev">
                 <p>Front-End geliştirme yolculuğum devam ediyor.</p>
             </div>
 
