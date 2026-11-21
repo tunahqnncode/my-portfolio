@@ -1,216 +1,170 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kariyer</title>
+    <meta name="description" content="Tunahan Balcı — Kariyer yolculuğu.">
+    <title>Kariyer — Tunahan Balcı</title>
 
-    <link rel="stylesheet" href="../style.css">
+    <!-- Tema, sayfa çizilmeden önce uygulanır (beyaz parlama olmasın diye) -->
+    <script>
+        (function () {
+            var theme = "light";
+            try {
+                theme = localStorage.getItem("theme") ||
+                    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+            } catch (e) {}
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <script src="../assets/js/script.js" defer></script>
 </head>
-
 <body>
 
-    <header>
+    <header class="header">
+        <div class="container header-inner">
 
-        <nav>
-            <img class="logo"
-                src="../images/tunahqnncode-logo.svg"
-                alt="tunahqnncode website logosu"
-            >
-
-            <a href="../index.html" aria-current="page">Anasayfa</a> |
-            <a href="../career/index.html" aria-current="page">Kariyer</a> |
-            <a href="../project/index.html" aria-current="page">Projeler</a> |
-            <a href="../contact/index.html" aria-current="page">İletişim</a>
-        </nav>
-
-        <div>
-            <a
-                href="https://github.com/tunahqnncode"
-                target="_blank"
-                rel="noopener"
-            >
-                <img
-                    src="../images/github.png"
-                    alt="GitHub"
-                    width="30"
-                    height="30"
-                >
+            <a href="../index.html" class="logo" aria-label="Anasayfa">
+                <img src="../assets/image/tbalci.dev.svg" alt="tbalci.dev">
             </a>
 
-            <a
-                href="https://www.linkedin.com/in/tunahqnncode/"
-                target="_blank"
-                rel="noopener"
-            >
-                <img
-                    src="../images/linkedin.png"
-                    alt="LinkedIn"
-                    width="30"
-                    height="30"
-                >
-            </a>
+            <nav class="nav" id="nav" aria-label="Ana menü">
+                <ul class="nav-list">
+                    <li><a href="../index.html" class="nav-link">Anasayfa</a></li>
+                    <li><a href="../career/index.html" class="nav-link">Kariyer</a></li>
+                    <li><a href="../project/index.html" class="nav-link">Projeler</a></li>
+                    <li><a href="../contact/index.html" class="nav-link">İletişim</a></li>
+                </ul>
+            </nav>
 
-            <a
-                href="https://www.instagram.com/tunahqnncode"
-                target="_blank"
-                rel="noopener"
-            >
-                <img
-                    src="../images/Instagram-icon.png"
-                    alt="Instagram"
-                    width="30"
-                    height="30"
-                >
-            </a>
+            <div class="header-actions">
+                <div class="theme-switch" role="group" aria-label="Tema seçimi">
+                    <button class="theme-option" data-theme-value="light" aria-pressed="false" title="Aydınlık mod">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                        <span class="sr-only">Aydınlık mod</span>
+                    </button>
+                    <button class="theme-option" data-theme-value="dark" aria-pressed="false" title="Gece modu">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+                        <span class="sr-only">Gece modu</span>
+                    </button>
+                </div>
+
+                <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">
+                    Menü
+                </button>
+            </div>
+
         </div>
-
     </header>
 
-    <main>
+    <main class="main">
 
-        <h1>Tunahan Balcı</h1>
-
-        <img
-            src="../images/tunahan.jpeg"
-            alt="Tunahan Balcı profil fotoğrafı"
-            width="180"
-            height="180"
-        >
-
-        <h2>Front-End Developer Adayı</h2>
-
-        <p>
-            HTML, CSS ve JavaScript alanlarında kendimi geliştiren,
-            web teknolojilerine ilgi duyan bir Front-End Developer adayıyım.
-            Öğrenmeye ve yeni projeler geliştirmeye devam ediyorum.
-        </p>
-
-        <p>
-            <strong>E-posta:</strong>
-            <a href="mailto:tunahanbalci14@gmail.com">
-                tunahanbalci14@gmail.com
-            </a>
-        </p>
-
-        <hr>
-
-        <section>
-            <h2>Hakkımda</h2>
-
-            <p>
-                2003 yılında Samsun'da doğdum. Elektronik Teknikerliği
-                mezunuyum. Bilgisayar ve teknolojiye olan ilgim sayesinde
-                yazılım alanına yöneldim. Şu anda Acunmedya Akademi'de
-                Front-End Development eğitimi alıyor ve web geliştirme
-                alanında kendimi geliştiriyorum.
-            </p>
+        <section class="page-head">
+            <div class="container">
+                <p class="kicker">Kariyer yolculuğum</p>
+                <h1 class="page-title">Öğreniyor, gelişiyor ve üretiyorum.</h1>
+                <p class="page-text">
+                    Front-End geliştirme alanında kendimi geliştiriyor, yeni
+                    teknolojiler öğreniyor ve öğrendiklerimi projelerle pekiştiriyorum.
+                </p>
+            </div>
         </section>
 
-        <hr>
+        <section class="section section-tight">
+            <div class="container split">
 
-        <section>
-            <h2>Eğitim</h2>
+                <div>
+                    <h2 class="section-title">Öğrendiğim teknolojiler</h2>
+                    <ul class="skill-list">
+                        <li class="skill">
+                            <span class="skill-name">HTML</span>
+                            <span class="skill-level">Temel seviye</span>
+                        </li>
+                        <li class="skill">
+                            <span class="skill-name">CSS</span>
+                            <span class="skill-level">Temel seviye</span>
+                        </li>
+                        <li class="skill">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-level">Öğrenme aşamasında</span>
+                        </li>
+                    </ul>
+                </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Yıl</th>
-                        <th>Eğitim</th>
-                        <th>Kurum</th>
-                    </tr>
-                </thead>
+                <div>
+                    <h2 class="section-title">Öğrenmeyi hedeflediklerim</h2>
+                    <ul class="skill-list">
+                        <li class="skill">
+                            <span class="skill-name">React</span>
+                            <span class="skill-level skill-level-next">Sırada</span>
+                        </li>
+                        <li class="skill">
+                            <span class="skill-name">TypeScript</span>
+                            <span class="skill-level skill-level-next">Sırada</span>
+                        </li>
+                        <li class="skill">
+                            <span class="skill-name">Next.js</span>
+                            <span class="skill-level skill-level-next">Sırada</span>
+                        </li>
+                    </ul>
+                </div>
 
-                <tbody>
-                    <tr>
-                        <td>2026 - Devam</td>
-                        <td>Front-End Development</td>
-                        <td>Acunmedya Akademi</td>
-                    </tr>
-
-                    <tr>
-                        <td>2021 - 2023</td>
-                        <td>Elektronik Teknikerliği</td>
-                        <td>Yeşilyurt Demirçelik MYO</td>
-                    </tr>
-                </tbody>
-            </table>
+            </div>
         </section>
 
-        <hr>
+        <section class="section section-tint">
+            <div class="container">
 
-        <section>
-            <h2>Teknik Yetenekler</h2>
+                <h2 class="section-title">Gelişim yolculuğum</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Alan</th>
-                        <th>Teknoloji</th>
-                        <th>Seviye</th>
-                    </tr>
-                </thead>
+                <ol class="timeline">
+                    <li class="timeline-item">
+                        <span class="timeline-date">2026</span>
+                        <h3 class="timeline-title">Front-End Geliştirme Eğitimi</h3>
+                        <p class="timeline-text">
+                            Acunmedya Akademi'de Front-End geliştirme eğitimine başladım.
+                            HTML, CSS ve JavaScript konularında kendimi geliştiriyorum.
+                        </p>
+                    </li>
+                    <li class="timeline-item timeline-item-next">
+                        <span class="timeline-date">Gelecek</span>
+                        <h3 class="timeline-title">Yeni Teknolojiler ve Projeler</h3>
+                        <p class="timeline-text">
+                            Yeni teknolojiler öğrenerek daha kapsamlı projeler geliştirmeyi
+                            ve Front-End alanında profesyonelleşmeyi hedefliyorum.
+                        </p>
+                    </li>
+                </ol>
 
-                <tbody>
-                    <tr>
-                        <td>Web</td>
-                        <td>HTML</td>
-                        <td>Öğreniyorum</td>
-                    </tr>
-
-                    <tr>
-                        <td>Web</td>
-                        <td>CSS</td>
-                        <td>Öğreniyorum</td>
-                    </tr>
-
-                    <tr>
-                        <td>Programlama</td>
-                        <td>JavaScript</td>
-                        <td>Öğreniyorum</td>
-                    </tr>
-
-                    <tr>
-                        <td>Versiyon Kontrol</td>
-                        <td>Git & GitHub</td>
-                        <td>Öğreniyorum</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <hr>
-
-        <section>
-            <h2>Hedeflerim</h2>
-
-            <ul>
-                <li>Front-End geliştirme alanında uzmanlaşmak</li>
-                <li>Modern ve kullanıcı odaklı web siteleri geliştirmek</li>
-                <li>JavaScript bilgilerimi ileri seviyeye taşımak</li>
-                <li>React öğrenmek</li>
-                <li>Gerçek projeler geliştirerek portföyümü güçlendirmek</li>
-            </ul>
-        </section>
-
-        <hr>
-
-        <section>
-            <h2>İletişim</h2>
-
-            <p>
-                Benimle iletişime geçmek için
-                <a href="mailto:tunahanbalci14@gmail.com">
-                    e-posta gönderebilirsiniz.
-                </a>
-            </p>
+            </div>
         </section>
 
     </main>
 
-    <footer>
-        <p>Copyright 2026 Tunahan Balcı</p>
+    <footer class="footer">
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+                <img src="../assets/image/tbalci.dev.svg" alt="tbalci.dev">
+                <p>Front-End geliştirme yolculuğum devam ediyor.</p>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="https://github.com/tunahqnncode" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/tunahqnncode/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a href="https://www.instagram.com/tunahqnncode/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                <li><a href="mailto:tunahqncode@gmail.com">E-posta</a></li>
+            </ul>
+
+            <p class="footer-copy">© <span data-year>2026</span> Tunahan Balcı</p>
+
+        </div>
     </footer>
 
 </body>
