@@ -12,11 +12,16 @@
  * Bu dosya .assetsignore sayesinde siteye yüklenmez, tarayıcıdan okunamaz.
  */
 
+// Which settings exist (true or false only, never the values)
+function setup(env) {
+  return { RESEND_API_KEY: !!env.RESEND_API_KEY, MAIL_TO: !!env.MAIL_TO, MAIL_FROM: !!env.MAIL_FROM };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/contact") {
-      if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+      if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed", setup: setup(env) }, 405);
       return handleContact({ request, env });
     }
     return env.ASSETS.fetch(request);
@@ -89,7 +94,6 @@ async function handleContact({ request, env }) {
   }
 
   // 6. Send with Resend
-  if (!env.RESEND_API_KEY || !env.MAIL_TO || !env.MAIL_FROM) return json({ ok: false, error: "not_configured" }, 500);
 
   const text = [
     `Ad: ${name}`,
@@ -102,7 +106,11 @@ async function handleContact({ request, env }) {
     "tbalci.dev iletişim formundan gönderildi.",
   ].join("\n");
 
-  let sent = false;
+  const cfg = setup(env);
+  const missing = Object.keys(cfg).filter((k) => !cfg[k]);
+  if (missing.length) return json({ ok: false, error: "config_missing", detail: missing.join(", ") }, 500);
+
+  let sent = false, code = 0;
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -115,9 +123,10 @@ async function handleContact({ request, env }) {
         text,
       }),
     });
-    sent = r.ok;
+    sent = r.ok; code = r.status;
   } catch { sent = false; }
 
   // Never pass provider errors back to the browser
-  return sent ? json({ ok: true }) : json({ ok: false, error: "send_failed" }, 502);
+  // Only the status number goes back, never Resend's message
+  return sent ? json({ ok: true }) : json({ ok: false, error: "send_failed", detail: "resend " + (code || "network") }, 502);
 }

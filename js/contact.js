@@ -91,7 +91,7 @@
         token: token
       })
     })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error, code: r.status + (j.error ? " " + j.error : "") + (j.detail ? " (" + j.detail + ")" : "") }; }); })
       .then(function (res) {
         if (res.ok) {
           form.reset();
@@ -100,7 +100,7 @@
         } else if (res.error === "captcha") {
           showStatus("error", "Robot doğrulaması geçmedi. Sayfayı yenileyip tekrar dene.");
         } else {
-          showStatus("error", "Mesaj gönderilemedi. Biraz sonra tekrar dene ya da doğrudan " + S.email + " adresine yaz.");
+          showStatus("error", "Mesaj gönderilemedi. Biraz sonra tekrar dene ya da doğrudan " + S.email + " adresine yaz. Hata kodu: " + res.code);
         }
       })
       .catch(function () {
