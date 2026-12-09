@@ -14,7 +14,7 @@ window.SITE = {
 
   // FiveM store. Set storeOpen to true once store.tbalci.dev is live.
   storeUrl: "https://store.tbalci.dev",
-  storeOpen: false,
+  storeOpen: true,
 
   // Contact form
   contactEndpoint: "/api/contact",   // Cloudflare Pages Function (functions/api/contact.js)
