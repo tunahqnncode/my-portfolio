@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim, Tunahan Balcı</title>
+<meta name="claude:search" content="Contact page of Tunahan Balcı with an email address, social links and a contact form with name, email, subject and message fields. Dark layout with blue focus states. Turkish.">
+<meta name="description" content="Tunahan Balcı ile iletişime geç: e-posta, sosyal medya ve konu seçmeli iletişim formu.">
+<meta name="theme-color" content="#0A0B0D">
+<meta property="og:title" content="İletişim, Tunahan Balcı">
+<meta property="og:description" content="Tunahan Balcı ile iletişime geç: e-posta, sosyal medya ve konu seçmeli iletişim formu.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">İçeriğe geç</a>
+<header data-header></header>
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="h1">İletişim</h1>
+      <p class="lead">Bir projen, fikrin ya da sorun mu var? Formu doldur ya da doğrudan e-posta gönder.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap contact">
+      <aside class="contact__side">
+        <div class="contact__block">
+          <p class="contact__label">E-posta</p>
+          <a class="contact__mail" data-email href="#">hello@tbalci.dev</a>
+        </div>
+        <div class="contact__block">
+          <p class="contact__label">Sosyal medya</p>
+          <ul class="socials" data-socials></ul>
+        </div>
+        <div class="contact__block">
+          <p class="contact__label">Konum</p>
+          <p><span data-site="city">İstanbul</span>, Türkiye</p>
+        </div>
+      </aside>
+
+      <div class="form-card">
+        <h2 class="h3">Mesaj gönder</h2>
+        <div id="form-status" class="notice" role="status" aria-live="polite" hidden></div>
+        <form id="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Adın</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="err-name">
+              <p class="field__error" id="err-name" hidden></p>
+            </div>
+            <div class="field">
+              <label for="f-email">E-posta adresin</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="err-email">
+              <p class="field__error" id="err-email" hidden></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-topic">Konu</label>
+            <select id="f-topic" name="topic" required aria-describedby="err-topic">
+              <option value="">Bir konu seç</option>
+              <option value="web">Web sitesi</option>
+              <option value="fullstack">Full-stack proje</option>
+              <option value="fivem">FiveM script</option>
+              <option value="mobile">Mobil uygulama ya da oyun</option>
+              <option value="collab">İş birliği</option>
+              <option value="other">Diğer</option>
+            </select>
+            <p class="field__error" id="err-topic" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-message">Mesajın</label>
+            <p class="field__hint" id="hint-message">Ne yapmak istiyorsun, ne zamana lazım, aklındaki örnekler neler?</p>
+            <textarea id="f-message" name="message" maxlength="4000" required aria-describedby="hint-message err-message"></textarea>
+            <p class="field__error" id="err-message" hidden></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-website">Bu alanı boş bırak</label>
+            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="turnstile" id="turnstile"></div>
+          <div class="form-foot">
+            <button class="btn btn--ink" type="submit">Mesajı gönder</button>
+            <p>Bilgilerin sadece sana dönüş yapmak için kullanılır.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer data-footer></footer>
+<script src="js/data.js"></script>
+<script src="js/render.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
